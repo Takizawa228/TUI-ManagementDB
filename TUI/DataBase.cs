@@ -14,7 +14,7 @@ namespace TUI
         Task DeleteUser(int id);
     }
     public class DataBase : IDataBase
-    {   //инкапсуляция
+    {   
         private string ConnectionString => $"Server=(localdb)\\MSSQLLocalDB;Database={NameDB};Trusted_Connection=True;";
         private string NameDB = "TUI";
 

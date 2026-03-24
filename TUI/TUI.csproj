@@ -183,7 +183,6 @@
   <ItemGroup>
     <Compile Include="DataBase.cs" />
     <Compile Include="DataBaseService.cs" />
-    <Compile Include="popo.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
