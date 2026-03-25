@@ -98,7 +98,7 @@ namespace TUI
                     if(reader.HasRows)
                     {
                     //выводит название столбцов таблицы
-                    AnsiConsole.MarkupLine($"{reader.GetName(0)}\t{reader.GetName(1)}\t{reader.GetName(2)}");
+                        AnsiConsole.MarkupLine($"{reader.GetName(0)}\t{reader.GetName(1)}\t{reader.GetName(2)}");
                         while (await reader.ReadAsync())
                         {
                             int id = reader.GetInt32(0);
@@ -141,7 +141,6 @@ namespace TUI
         }
         public async Task DeleteUser(int id)
         {
-            string f = "";
             string exec = "dbo.DeleteUser";
 
             using (SqlConnection connection = new SqlConnection(ConnectionString))

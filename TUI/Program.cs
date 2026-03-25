@@ -18,80 +18,91 @@ namespace TUI
 
         static async Task Main(string[] args)
         {
-            var operation = AnsiConsole.Prompt(new SelectionPrompt<string>()
-                .Title("[DarkOrange]Программа запущена.Выберите операцию над данными[/]")
-                .AddChoices("Создать таблицу","Добавить","Просмотреть","Изменить","Удалить"));
+            bool flag = true;
 
-            //котреж для сохранение переменных в switch 
-            //var tuple = (table:"",column:"",age:0);
-            switch(operation)
+            while (flag)
             {
-                case "Создать таблицу":
+                var operation = AnsiConsole.Prompt(new SelectionPrompt<string>()
+                .Title("[DarkOrange]Программа запущена.Выберите операцию над данными[/]")
+                .AddChoices("Создать таблицу", "Добавить", "Просмотреть", "Изменить", "Удалить"));
+                
+                switch (operation)
                 {
-                    var table1 = new Dictionary<string, object>();
-
-                    AnsiConsole.MarkupLine($"Выбрана операция [green]{operation}[/]");
-
-                    var table = AnsiConsole.Ask<string>("Введите название таблицы:");
-                    var size = AnsiConsole.Ask<int>("Введите количество колонок:");
-
-                    for (int i = 0; i< size;i++)
+                    case "Создать таблицу":
                     {
-                        var column = AnsiConsole.Ask<string>("Введите название столбца");
-                        var value = AnsiConsole.Prompt(new SelectionPrompt<string>()
-                        .Title("Выберите тип данных")
-                        .AddChoices($"{TypeSql.NVARCHAR}", $"{TypeSql.INT}"));
+                        var table1 = new Dictionary<string, object>();
 
-                        table1.Add(column, value);
-                        //заглушки для проверки
-                        Type type = value.GetType();
-                        AnsiConsole.Markup(type.Name);
+                        AnsiConsole.MarkupLine($"Выбрана операция [green]{operation}[/]");
+
+                        var table = AnsiConsole.Ask<string>("Введите название таблицы:");
+                        var size = AnsiConsole.Ask<int>("Введите количество колонок:");
+
+                        for (int i = 0; i < size; i++)
+                        {
+                            var column = AnsiConsole.Ask<string>("Введите название столбца");
+                            var value = AnsiConsole.Prompt(new SelectionPrompt<string>()
+                            .Title("Выберите тип данных")
+                            .AddChoices($"{TypeSql.NVARCHAR}", $"{TypeSql.INT}"));
+
+                            table1.Add(column, value);
+                        }
+
+                        //await _dataBaseService.GetTable(table, column[size]);
+                        break;
                     }
-                   
-                    //await _dataBaseService.GetTable(table, column[size]);
-                    break;
+                    case "Добавить":
+                    {
+                        AnsiConsole.MarkupLine($"Выбрана операция [green]{operation}[/]");
+
+                        var name = AnsiConsole.Ask<string>("Введите название:");
+                        var age = AnsiConsole.Ask<int>("Введите возраст:");
+
+                        await _dataBaseService.GetInsert(name, age);
+                        break;
+                    }
+                    case "Просмотреть":
+                    {
+                        AnsiConsole.MarkupLine($"Выбрана операция [green]{operation}[/]");
+
+                        await _dataBaseService.GetUsers();
+                        break;
+                    }
+                    case "Изменить":
+                    {
+                        AnsiConsole.MarkupLine($"Выбрана операция [green]{operation}[/]");
+
+                        await _dataBaseService.GetUsers();
+
+                        var id = AnsiConsole.Ask<int>("Введите id:");
+                        var name = AnsiConsole.Ask<string>("Введите название:");
+                        var age = AnsiConsole.Ask<int>("Введите возраст пользователя:");
+
+                        await _dataBaseService.Update(id, name, age);
+                        break;
+                    }
+                    case "Удалить":
+                    {
+                        AnsiConsole.MarkupLine($"Выбрана операция [green]{operation}[/]");
+
+                        var id = AnsiConsole.Ask<int>("Введите id:");
+
+                        await _dataBaseService.Delete(id);
+                        await _dataBaseService.GetUsers();
+                        break;
+                    }
                 }
-                case "Добавить":
+                var confirmed = AnsiConsole.Confirm("Завершить программу?");
+
+                if(confirmed)
                 {
-                    AnsiConsole.MarkupLine($"Выбрана операция [green]{operation}[/]");
-
-                    var name = AnsiConsole.Ask<string>("Введите название:");
-                    var age = AnsiConsole.Ask<int>("Введите возраст:");
-
-                    await _dataBaseService.GetInsert(name, age);
-                    break;
+                    AnsiConsole.MarkupLine("[yellowgreen]Завершение работы![/]");
+                    flag = false;
                 }
-                case "Просмотреть":
-                {
-                    AnsiConsole.MarkupLine($"Выбрана операция [green]{operation}[/]");
-
-                    await _dataBaseService.GetUsers();
-                    break;
-                }
-                case "Изменить":
-                {
-                    AnsiConsole.MarkupLine($"Выбрана операция [green]{operation}[/]");
-
-                    await _dataBaseService.GetUsers();
-
-                    var id = AnsiConsole.Ask<int>("Введите id:");
-                    var name = AnsiConsole.Ask<string>("Введите название:");
-                    var age = AnsiConsole.Ask<int>("Введите возраст пользователя:");
-
-                    await _dataBaseService.Update(id, name, age);
-                    break;
-                }
-                case "Удалить":
-                {
-                    AnsiConsole.MarkupLine($"Выбрана операция [green]{operation}[/]");
-
-                    var id = AnsiConsole.Ask<int>("Введите id:");
-
-                    await _dataBaseService.Delete(id);
-                    await _dataBaseService.GetUsers();
-                    break;
-                }
+                else
+                    AnsiConsole.MarkupLine("[green]Продолжаем работу![/]");
+                    
             }
+
             Console.ReadLine();
         }
     }
